@@ -1,16 +1,4 @@
-import template
-def readValues(Pfilename:str, Pnumbers:list[float])->None:
-    file = open(Pfilename, 'r', encoding="UTF-8")
-    data = file.readlines()
-    for i in range(len(data)):
-        line = data[i].rstrip()
-        if (len(line) == 0):
-            continue
-        else:
-            Pnumbers.append(float(line))
-    file.close()
-    data.clear()
-    return None
+from template import showOptions, askChoice, readFloatNumbers
 
 def valuesSum(Pnumbers:list[float])->float:
     total = float()
@@ -30,8 +18,8 @@ def main():
     filename = str()
     print ("Program starting.")
     while True:
-        template.showOptions("Read values,Amount of values,Calculate sum of values,Calculate average of values")
-        userChoice = template.askChoice("Your choice", 4)
+        showOptions("Read values,Amount of values,Calculate sum of values,Calculate average of values")
+        userChoice = askChoice("Your choice", 4)
         if (userChoice == 0):
             print ("Exiting program.\n")
             break
@@ -41,7 +29,7 @@ def main():
         elif (userChoice == 1):
             filename = input("Insert filename: ")
             numList.clear()
-            readValues(filename, numList)
+            readFloatNumbers(filename, numList)
             print ()
         elif (userChoice == 2):
             print (f"Amount of values {len(numList)}")

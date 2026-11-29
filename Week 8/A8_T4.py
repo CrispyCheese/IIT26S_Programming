@@ -1,30 +1,15 @@
-import template
-import datetime
-MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
-WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
-
-def readTimetamps(Pfilename:str, Pstamps:list[datetime.date])->None:
-    file = open(Pfilename, 'r', encoding="UTF-8")
-    data = file.readlines()
-    for i in range(len(data)):
-        line = data[i].rstrip()
-        if (len(line) == 0):
-            continue
-        else:
-            montDA = line.split("-")
-            timestamp = datetime.date
-    file.close()
-    data.clear()
-    return None
+import datestampLib
+from datetime import datetime
+from template import showOptions, askChoice, chckIntInput
 
 def main():
-    stampList:list[datetime.date] = []
+    stampList:list[datetime] = []
     print ("Program starting.")
-    filename = input("Insert filenam: ")
-
+    filename = input("Insert filename: ")
+    datestampLib.readTimestamps(filename, stampList)
     while True:
-        template.showOptions("Calculate amount of timestamps during year,Calculate amount of timestamps during month,Calculate amount of timestamps during weekday")
-        userChoice = template.askChoice("Your choice", 3)
+        showOptions("Calculate amount of timestamps during year,Calculate amount of timestamps during month,Calculate amount of timestamps during weekday")
+        userChoice = askChoice("Your choice", 3)
         if (userChoice == 0):
             print ("Exiting program.\n")
             break
@@ -32,11 +17,17 @@ def main():
             print (f"Unknown choice \"{userChoice}\"!\n")
             continue
         elif (userChoice == 1):
-            print ()
+            year = chckIntInput("Insert year: ")
+            yearCount = datestampLib.calcYears(year, stampList)
+            print (f"Amount of timestamps containing year \'{year}\' is {yearCount}\n")
         elif (userChoice == 2):
-            print ()
+            month = input("Insert month: ")
+            monthCount = datestampLib.calcMonths(month, stampList)
+            print (f"Amount of timestamps containing month \'{month}\' is {monthCount}\n")
         elif (userChoice == 3):
-            print ()
+            day = input("Insert weekday: ")
+            dayCount = datestampLib.calceWeekdays(day, stampList)
+            print (f"Amount of timestamps containing day \'{day}\' is {dayCount}\n")
     print ("Program ending.")
 
 if __name__ == "__main__":

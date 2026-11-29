@@ -1,6 +1,3 @@
-MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
-WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
-
 def showOptions(Poptions:str)->None:
     """Receives options in a string separated by ',' prints options out in order"""
     options = Poptions.split(",")

@@ -17,3 +17,7 @@ This repository contains my completed tasks for AT00DF54 Introduction to Industr
 [W7_5](https://github.com/CrispyCheese/Python_programming_W7_5)<br>
 [W8_5](https://github.com/CrispyCheese/Python_programming_W8_5)<br>
 [W8_6](https://github.com/CrispyCheese/Python_programming_W8_6)<br>
+[W9_5](https://github.com/CrispyCheese/Python_programming_W9_5)<br>
+[W9_6](https://github.com/CrispyCheese/Python_programming_W9_6)<br>
+[W10_3](https://github.com/CrispyCheese/Python_programming_W10_3)<br>
+[W10_4](https://github.com/CrispyCheese/Python_programming_W10_4)<br>
